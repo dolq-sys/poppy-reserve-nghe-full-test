@@ -680,7 +680,7 @@ function navUpdate() {
   back.style.visibility = S.idx > 1 ? "visible" : "hidden";
   next.disabled = !S.done[k];
   next.textContent = (SCREENS[S.idx + 1] && SCREENS[S.idx + 1].t === "submit") ? "Finish" : "Next";
-  if (sc.t === "while") next.disabled = false;
+  next.disabled = false; // every screen can be skipped; unfinished parts are listed on the Submit screen
 }
 function complete(k) { if (!S.done[k]) { S.done[k] = true; save(); navUpdate(); } }
 function go(d) { S.idx = Math.max(0, Math.min(SCREENS.length - 1, S.idx + d)); save(); render(); }
@@ -1174,7 +1174,7 @@ R.review = m => {
 // ===== boot =====
 document.addEventListener("DOMContentLoaded", () => {
   $("#back").onclick = () => go(-1);
-  $("#next").onclick = () => { const k = key(SCREENS[S.idx]); if (S.done[k]) { SND.click(); go(1); } };
+  $("#next").onclick = () => { SND.click(); go(1); };
   $("#ovb").onclick = () => { $("#ov").style.display = "none"; goFS(); };
   document.addEventListener("keydown", e => {
     if (e.target.matches("input,textarea,select") || $("#ov").style.display === "flex") return;
